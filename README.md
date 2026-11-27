@@ -1,14 +1,35 @@
-# CyberDotfiles
+<p align="center">
+  <img src="docs/banner.svg" alt="CyberDotfiles" width="100%" />
+</p>
 
-Bộ dotfiles Arch Linux + Hyprland, giao diện viết bằng Quickshell (Qt 6 / QML). Tên cái shell là **CyberShell**, kiểu giao diện mình gọi là **Liquid Frame**: một khung viền bao quanh màn hình, mọi thanh và ngăn kéo mọc ra từ mép khung đó.
+<div align="center">
 
-Mình làm cái này vì chán cảnh ghép `waybar` + `rofi` + `swaync` + `wlogout` + `hyprlock` + `slurp` lại với nhau. Mỗi cái một cấu hình, một kiểu giao diện, và chạy chung trên laptop cũ thì hơi nặng. Nên mình gom hết vào **một tiến trình Quickshell duy nhất**: thanh trạng thái, launcher, thông báo, power menu, chọn hình nền, màn hình khóa, chụp màn hình.
+![Last commit](https://img.shields.io/github/last-commit/vuphitung/CyberDotfiles?style=for-the-badge&labelColor=101418&color=ff7ac6)
+![Stars](https://img.shields.io/github/stars/vuphitung/CyberDotfiles?style=for-the-badge&labelColor=101418&color=a78bfa)
+![Repo size](https://img.shields.io/github/repo-size/vuphitung/CyberDotfiles?style=for-the-badge&labelColor=101418&color=58e1ff)
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white&labelColor=101418)
 
-Máy mình dùng để viết và thử là Dell Latitude E7470 đời 2016, chỉ có iGPU, nên mọi thứ đều được chỉnh để chạy ổn trên máy yếu.
+*Một cái desktop mà thanh bar, launcher, thông báo, khóa màn hình và cả trình chụp ảnh đều mọc ra từ cùng một khung viền.*
 
-[![Demo](docs/previews/demo-thumb.jpg)](docs/demo.mp4)
+</div>
 
-*Bấm vào ảnh để xem video demo (khoảng 80 giây).*
+<p align="center">
+  <a href="docs/demo.mp4">
+    <img src="docs/previews/demo.gif" alt="Demo CyberShell" width="85%" />
+  </a>
+  <br />
+  <sub>Bấm vào ảnh để xem video đầy đủ</sub>
+</p>
+
+<!-- Muốn video phát thẳng trong README: sửa file này trên web GitHub rồi kéo-thả docs/demo.mp4 vào dòng này -->
+
+## Giới thiệu
+
+CyberDotfiles là bộ dotfiles mình làm cho Arch Linux và Hyprland. Thay vì ghép waybar, rofi, swaync, wlogout... mỗi thứ một kiểu, mình viết hẳn một cái shell riêng tên **CyberShell** bằng Quickshell, và đặt ra một ý tưởng thiết kế cho nó: **Liquid Frame**.
+
+Hình dung một khung viền bo góc ôm quanh màn hình. Thanh bên, bảng điều khiển, launcher, thông báo đều trượt ra từ mép khung đó như chất lỏng, rồi co lại vào khi xong việc. Không có cửa sổ nào bật lên một cách lạc lõng.
+
+Ngoài ra còn có hình nền video, màn hình khóa chéo, trình chụp màn hình kiểu máy quay phim, hai giao diện tối sáng. Mình làm và dùng hằng ngày trên chiếc Dell Latitude E7470 đời 2016, nên máy bạn chắc chạy được.
 
 ## Ảnh chụp
 
@@ -16,68 +37,48 @@ Máy mình dùng để viết và thử là Dell Latitude E7470 đời 2016, ch�
   <tr>
     <td width="50%" align="center">
       <img src="docs/previews/preview-desktop.jpg" alt="Liquid Frame và TopHub" />
-      <br /><sub>Liquid Frame (giao diện sáng Warm Ivory) và TopHub</sub>
+      <br /><sub><b>Liquid Frame</b> (giao diện sáng Warm Ivory) và TopHub</sub>
     </td>
     <td width="50%" align="center">
       <img src="docs/previews/preview-wallfx.jpg" alt="Trình chọn hình nền" />
-      <br /><sub>Trình chọn hình nền kèm hiệu ứng chuyển cảnh GPU</sub>
+      <br /><sub><b>Trình chọn hình nền</b> với hiệu ứng chuyển cảnh</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="docs/previews/preview-lockscreen.jpg" alt="Màn hình khóa" />
-      <br /><sub>Màn hình khóa FRACTURE</sub>
+      <br /><sub><b>FRACTURE</b>, màn hình khóa</sub>
     </td>
     <td width="50%" align="center">
       <img src="docs/previews/preview-screenshot.jpg" alt="Chụp màn hình" />
-      <br /><sub>Chụp màn hình ANAMORPHIC CINEMA</sub>
+      <br /><sub><b>ANAMORPHIC CINEMA</b>, trình chụp màn hình</sub>
     </td>
   </tr>
 </table>
 
-## Máy thử nghiệm
+## Có gì trong đó
 
 | | |
 | :--- | :--- |
-| Máy | Dell Latitude E7470 (2016) |
-| CPU | Intel Core i7-6600U (2 nhân / 4 luồng) |
-| GPU | Intel HD Graphics 520, không có card rời |
-| Màn hình | 14" 2560x1440 @ 60Hz, chạy `scale = 1.25` |
-| RAM | 8 GB |
+| **Liquid Frame** | Khung viền ôm màn hình, hai giao diện **Midnight Sakura** (tối) và **Warm Ivory** (sáng), đổi bằng một phím. |
+| **TopHub** | Bảng thả xuống từ mép trên: lịch, thời tiết, nhạc đang phát với đĩa quay, theo dõi CPU/RAM, danh sách workspace. |
+| **Thanh trái** | Wi-Fi, Bluetooth, pin, khay hệ thống. Bấm vào thì cụm này nở ra ngay tại chỗ. |
+| **App Launcher** | Gõ là tìm, lọc theo danh mục, dùng phím mũi tên, ghim app hay dùng. |
+| **Hình nền** | Ảnh và video đều được. Lướt qua dải ảnh kiểu accordion, đổi hình có 6 hiệu ứng chuyển cảnh điện ảnh. |
+| **FRACTURE** | Màn hình khóa cắt chéo, lấy luôn hình nền đang dùng, mỗi phím gõ bắn một tia sáng, có đồng hồ và thanh tiến độ trong ngày. |
+| **ANAMORPHIC CINEMA** | Chụp vùng màn hình với giao diện như màn hình máy quay: tọa độ, lưới 1/3, tự nhận khung 16:9, 21:9, nháy màn trập khi chụp. |
+| **Tiện ích** | Lịch sử clipboard, bảng tra phím tắt, chọn màu từ màn hình, trung tâm thông báo, power menu. |
 
-## Có gì trong này
+## Thành phần
 
-- **Liquid Frame và 2 giao diện:** viền khung 8px bo góc lõm, đổi giữa Midnight Sakura (tối) và Warm Ivory (sáng) bằng `Super + Shift + T`.
-- **TopHub** (`Super + D`): 4 tab gồm Dashboard (lịch, nhiệt độ, CPU/RAM/ổ đĩa, nhạc đang phát), Media, Performance và Workspaces.
-- **Thanh trái và flyout:** Wi-Fi (`nmcli`), Bluetooth (`bluetoothctl`), 3 chế độ pin, khay hệ thống. Các cụm này co giãn tại chỗ thay vì mở ra cửa sổ mới.
-- **App Launcher** (`Super + Space`): tìm app, lọc theo danh mục, điều khiển bằng bàn phím, có app ghim.
-- **Chọn hình nền** (`Super + W`): hỗ trợ ảnh tĩnh và video nền, có 6 shader GLSL cho hiệu ứng chuyển cảnh.
-- **Màn hình khóa FRACTURE:** dùng `WlSessionLock` và PAM, lấy luôn hình nền hiện tại làm nền, nối với `hypridle` để tự khóa.
-- **Chụp màn hình ANAMORPHIC CINEMA** (`Super + Shift + S`): chọn vùng bằng giao diện kiểu màn hình máy quay, lưu PNG bằng `grim` và tự copy vào clipboard.
-- **Tiện ích:** lịch sử clipboard (`cliphist`), bảng tra phím tắt đọc thẳng từ `hyprctl binds -j`, chọn màu (`hyprpicker`).
-
-## Mấy chỗ mình đã tối ưu cho máy yếu
-
-- Các ngăn kéo dùng `Loader`, chỉ dựng khi mở và dỡ hẳn khi đóng, nên lúc không dùng gần như không tốn RAM.
-- Số liệu CPU/RAM/uptime đọc trực tiếp từ `/proc` bằng `FileView`, không gọi tiến trình ngoài. Cảm biến nhiệt `hwmon` chỉ quét một lần.
-- Hiệu ứng chuyển hình nền chạy hoàn toàn trên GPU, mỗi pixel chỉ lấy mẫu 2 đến 4 texture.
-- Video nền chạy bằng `mpvpaper` với VA-API, đổi video qua IPC nên không phải khởi động lại. Nó tự tạm dừng khi có cửa sổ che và tự thoát sau 12 giây không dùng.
-- Cấu hình chung để tự nhận màn hình (`preferred, auto, 1.0`), thông số màn hình riêng của mình nằm trong `config/hypr/user.lua`.
-
-## Công nghệ
-
-| | |
-| :--- | :--- |
-| Hệ điều hành, compositor | Arch Linux, Hyprland 0.57+ (cấu hình bằng Lua) |
-| Shell | Quickshell (Qt 6 / QML, `WlSessionLock`, `PamContext`, `Mpris`, `SystemTray`) |
-| Hình nền | `awww` (ảnh), `mpvpaper` + VA-API (video), GLSL 440 biên dịch bằng `qsb` |
-| Tiện ích | `grim`, `wl-clipboard`, `cliphist`, `hyprpicker`, `libnotify` |
-| Terminal | Kitty, Zsh, Starship |
-| Mạng, âm thanh, nguồn | NetworkManager, bluez, PipeWire/WirePlumber, `brightnessctl`, TLP (tùy chọn) |
+- Window manager: [`Hyprland`](https://hypr.land) (0.57+, cấu hình bằng Lua)
+- Shell: [`Quickshell`](https://quickshell.outfoxxed.me) (Qt 6 / QML)
+- Hình nền: `awww` cho ảnh, `mpvpaper` cho video
+- Terminal: Kitty, Zsh, Starship
 
 ## Cài đặt
 
-Cần Arch Linux (hoặc distro nền Arch) có sẵn `git` và `base-devel`. Nên có `yay` hoặc `paru` để script tự cài các gói AUR (`quickshell`, `awww`, `mpvpaper`, `ttf-material-symbols-variable`, `bibata-cursor-theme`).
+Cần Arch Linux (hoặc distro nền Arch) đã có `git` và `base-devel`. Nên có sẵn `yay` hoặc `paru` để script tự cài các gói AUR.
 
 ```bash
 git clone https://github.com/vuphitung/CyberDotfiles.git ~/CyberDotfiles
@@ -86,81 +87,70 @@ chmod +x install.sh
 ./install.sh
 ```
 
-`install.sh` sẽ:
+Script sẽ sao lưu cấu hình cũ của bạn vào `~/.dotfiles_backup/`, cài các gói cần thiết, tạo symlink và kiểm tra lại mọi thứ sau khi xong. Cấu hình cũ không bị mất.
 
-1. Sao lưu cấu hình cũ vào `~/.dotfiles_backup/<thời gian>`.
-2. Cài các gói cần thiết từ repo chính thức và AUR.
-3. Tạo symlink cho `hypr`, `quickshell`, `kitty`, `nano`, `starship`, `chrome-flags.conf`.
-4. Biên dịch shader (`wall_transition.frag.qsb`), tạo thư mục `~/Pictures/{Wallpapers,Screenshots}` và chạy `scripts/check_health.py` để kiểm tra.
-
-Nếu đang ở sẵn trong Hyprland, chạy thêm để áp dụng ngay:
+Đang ở trong Hyprland thì áp dụng luôn bằng:
 
 ```bash
 hyprctl reload
 bash ~/CyberDotfiles/scripts/cybershell-launch.sh --restart
-pkill -x hypridle 2>/dev/null || true; nohup hypridle >/dev/null 2>&1 &
 ```
 
-### Chỉnh màn hình
+> [!NOTE]
+> Màn hình độ phân giải cao (như 2560x1440 trên máy mình, cần `scale = 1.25`) thì mở `config/hypr/user.lua`, bỏ comment dòng `hl.monitor(...)` rồi sửa lại cho khớp, sau đó chạy `hyprctl reload`.
 
-Mặc định cấu hình tự nhận màn hình. Nếu dùng màn hình độ phân giải cao (như máy mình, 2560x1440 cần `scale = 1.25`), mở `config/hypr/user.lua`, bỏ comment dòng `hl.monitor(...)`, sửa thông số rồi chạy `hyprctl reload`.
-
-### Hình nền
-
-Repo không kèm hình nền để tránh vấn đề bản quyền. Bạn bỏ ảnh hoặc video `.mp4`/`.webm` vào `~/Pictures/Wallpapers` rồi bấm `Super + W`.
+> [!TIP]
+> Repo không kèm hình nền. Bạn bỏ ảnh hoặc video `.mp4` / `.webm` vào `~/Pictures/Wallpapers` rồi bấm `Super + W` là thấy.
 
 ## Phím tắt
 
-| Phím | Chức năng |
+| Phím | Làm gì |
 | :--- | :--- |
-| `Super + Q` | Mở Kitty |
-| `Super + Space` / `Alt + A` | App Launcher |
-| `Super + W` / `Alt + W` | Chọn hình nền và video nền |
+| `Super + Q` | Mở terminal |
+| `Super + Space` | App Launcher |
+| `Super + D` | TopHub |
+| `Super + W` | Chọn hình nền |
+| `Super + L` | Power menu (khóa, ngủ, đăng xuất, khởi động lại, tắt máy) |
 | `Super + Shift + S` | Chụp vùng màn hình |
 | `Super + Shift + V` | Lịch sử clipboard |
-| `Super + Shift + C` | Chọn màu, copy mã Hex |
-| `Super + F1` / `Super + /` | Bảng tra phím tắt |
-| `Super + D` | TopHub |
-| `Super + L` | Power menu (khóa, ngủ, đăng xuất, khởi động lại, tắt máy) |
-| `Super + N` / `Super + I` | Trung tâm thông báo |
+| `Super + Shift + C` | Chọn màu |
 | `Super + Shift + T` | Đổi giao diện tối / sáng |
-| `Super + Shift + B` | Đổi chế độ nguồn (Eco, Balanced, Full) |
-| `Super + 1..10` | Chuyển workspace (cũng click hoặc cuộn chuột được trên thanh trái) |
+| `Super + Shift + B` | Đổi chế độ nguồn: Eco, Balanced, Full |
+| `Super + N` | Trung tâm thông báo |
+| `Super + F1` | Bảng tra phím tắt |
+| `Super + 1..10` | Chuyển workspace |
 
-## Cấu trúc thư mục
+<details>
+<summary>Cấu trúc thư mục</summary>
 
 ```text
 CyberDotfiles/
-├── install.sh                    # cài đặt tự động, có sao lưu
+├── install.sh
 ├── config/
-│   ├── hypr/                     # Hyprland (Lua): modules/, cybershell-perf.lua, user.lua, hypridle, hyprlock
-│   ├── quickshell/               # CyberShell: shell.qml, core/, components/, services/, surfaces/, shaders/
+│   ├── hypr/          # Hyprland: modules/, user.lua, hypridle, hyprlock
+│   ├── quickshell/    # CyberShell: shell.qml, core/, components/, services/, surfaces/, shaders/
 │   ├── kitty/
-│   ├── chrome/                   # cờ Wayland cho Chrome/Chromium
+│   ├── chrome/
 │   └── nano/
-├── scripts/
-│   ├── startup.sh                # khởi động phiên Hyprland và CyberShell
-│   ├── cybershell-launch.sh      # chạy / chạy lại CyberShell
-│   ├── cybershell-wallpaper.sh   # quét hình nền, tạo thumbnail, biên dịch shader
-│   ├── cybershell-power.sh       # 3 chế độ nguồn
-│   ├── screenshot.sh
-│   └── check_health.py           # kiểm tra sau khi cài
-├── shell/                        # alias Zsh, prompt Starship
-├── system/tlp/                   # cấu hình TLP tham khảo (tùy chọn)
-└── docs/                         # ảnh và video demo
+├── scripts/           # khởi động, hình nền, chế độ nguồn, chụp màn hình, kiểm tra sau cài
+├── shell/             # alias Zsh, prompt Starship
+├── system/tlp/        # cấu hình TLP tham khảo cho laptop
+└── docs/              # banner, ảnh, video demo
 ```
 
-## Hạn chế hiện tại
+</details>
 
-- `cybershell-perf.lua` tắt `blur` và `shadow` của Hyprland để máy yếu không giật và không nóng. Máy có GPU mạnh hơn thì bật lại trong `config/hypr/user.lua`.
-- Chưa có thanh OSD khi bấm phím âm lượng / độ sáng, và chưa có nút chống tắt màn hình (idle inhibitor). Hai cái này sẽ làm ở bản sau.
-- Chỉ test trên Arch với Hyprland 0.57+. Các distro khác chưa thử.
+## Lưu ý
 
-## Nguồn cảm hứng
+- Blur và đổ bóng của Hyprland được tắt sẵn. Máy khỏe thì bật lại trong `config/hypr/user.lua`.
+- Chưa có thanh OSD khi chỉnh âm lượng / độ sáng, và chưa có nút chống tắt màn hình. Sẽ bổ sung sau.
+- Mình chỉ thử trên Arch với Hyprland 0.57+.
 
-Code QML, Lua, GLSL và Bash trong repo là mình tự viết, nhưng ý tưởng thì có tham khảo từ:
+## Cảm hứng
 
-- [diegoMalagrida/pocket-dots](https://github.com/diegoMalagrida/pocket-dots): cách dùng `SpringAnimation`, ngăn kéo mở ra từ mép thanh và chuyển động lệch nhịp (`stagger`).
-- Caelestia và cộng đồng Quickshell: ngôn ngữ khung viền Liquid Frame.
-- [GL Transitions](https://github.com/gl-transitions/gl-transitions): ý tưởng toán học cho các hiệu ứng chuyển cảnh (LuminanceMelt, FilmBurn, Dreamy, Morph).
+Code QML, Lua, GLSL và Bash trong repo là mình tự viết, nhưng ý tưởng thì có học hỏi từ:
+
+- [diegoMalagrida/pocket-dots](https://github.com/diegoMalagrida/pocket-dots): ngăn kéo mở ra từ mép thanh, chuyển động lò xo.
+- [caelestia-dots](https://github.com/caelestia-dots/shell) và cộng đồng Quickshell: ngôn ngữ khung viền.
+- [GL Transitions](https://github.com/gl-transitions/gl-transitions): ý tưởng cho các hiệu ứng chuyển cảnh.
 - Hyprland và r/unixporn.
