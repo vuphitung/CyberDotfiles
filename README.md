@@ -13,7 +13,10 @@
 
 </div>
 
-<!-- VIDEO_DEMO: kéo-thả CyberShell-Demo-1080p60-GitHub.mp4 vào dòng trống ngay dưới đây khi sửa README trên web GitHub, rồi xóa dòng comment này -->
+
+Uploading CyberShell-Demo-1080p60-GitHub.mp4…
+
+
 
 ## Giới thiệu
 
