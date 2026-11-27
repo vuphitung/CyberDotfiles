@@ -14,14 +14,10 @@
 </div>
 
 <p align="center">
-  <a href="docs/demo.mp4">
-    <img src="docs/previews/demo.gif" alt="Demo CyberShell" width="85%" />
-  </a>
-  <br />
-  <sub>Bấm vào ảnh để xem video đầy đủ</sub>
+  <img src="docs/previews/demo.gif" alt="Demo CyberShell" width="85%" />
 </p>
 
-<!-- Muốn video phát thẳng trong README: sửa file này trên web GitHub rồi kéo-thả docs/demo.mp4 vào dòng này -->
+<!-- Kéo-thả docs/demo.mp4 vào đây khi sửa README trên web GitHub để có video phát thẳng -->
 
 ## Giới thiệu
 
