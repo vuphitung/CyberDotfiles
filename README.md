@@ -13,11 +13,7 @@
 
 </div>
 
-<p align="center">
-  <img src="docs/previews/demo.gif" alt="Demo CyberShell" width="85%" />
-</p>
-
-<!-- Kéo-thả docs/demo.mp4 vào đây khi sửa README trên web GitHub để có video phát thẳng -->
+<!-- VIDEO_DEMO: kéo-thả CyberShell-Demo-1080p60-GitHub.mp4 vào dòng trống ngay dưới đây khi sửa README trên web GitHub, rồi xóa dòng comment này -->
 
 ## Giới thiệu
 
