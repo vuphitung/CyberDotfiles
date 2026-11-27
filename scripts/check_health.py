@@ -1,201 +1,84 @@
 #!/usr/bin/env python3
-"""check_health.py — CyberDotfiles v7 System & Lua Architecture Auditor."""
+"""CyberDotfiles — System Health Check (Hyprland + CyberShell Liquid Frame)."""
 
-import glob
-import json
 import os
-import re
 import shutil
 import subprocess
+from pathlib import Path
 
-D = os.path.expanduser("~/CyberDotfiles")
-if not os.path.isdir(D):
-    D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = Path(__file__).resolve().parent.parent
+HOME = Path.home()
 
-FILES = {
-    "Hyprland Lua Entry":  "~/.config/hypr/hyprland.lua",
-    "Hyprland Options":    "~/.config/hypr/modules/options.lua",
-    "Hyprland Tokens Lua": "~/.config/hypr/themes/tokens.lua",
-    "Hyprlock Config":     "~/.config/hypr/hyprlock.conf",
-    "Hypridle Config":     "~/.config/hypr/hypridle.conf",
-    "Waybar Config":       "~/.config/waybar/config.jsonc",
-    "Waybar Style":        "~/.config/waybar/style.css",
-    "SwayNC Config":       "~/.config/swaync/config.json",
-    "SwayNC Style":        "~/.config/swaync/style.css",
-    "Rofi Config":         "~/.config/rofi/config.rasi",
-    "Wlogout Layout":      "~/.config/wlogout/layout",
-    "Wlogout Style":       "~/.config/wlogout/style.css",
-    "Sakura Glass JSON":   f"{D}/themes/sakura-glass.json",
-}
-
-LUA_MODULES = [
-    "init.lua",
-    "options.lua",
-    "environment.lua",
-    "monitor.lua",
-    "input.lua",
-    "appearance.lua",
-    "animations.lua",
-    "workspaces.lua",
-    "window-rules.lua",
-    "layer-rules.lua",
-    "binds.lua",
-    "autostart.lua",
-]
-
-SCRIPTS = {
-    "startup.sh":      f"{D}/scripts/startup.sh",
-    "app-launch.sh":   f"{D}/scripts/app-launch.sh",
-    "theme-gen.py":    f"{D}/scripts/theme-gen.py",
-    "wallpaper.sh":    f"{D}/scripts/wallpaper.sh",
-    "wall-picker.sh":  f"{D}/scripts/wall-picker.sh",
-    "power-auto.sh":   f"{D}/scripts/power-auto.sh",
-    "screenshot.sh":   f"{D}/scripts/screenshot.sh",
-    "lagcheck.sh":     f"{D}/scripts/lagcheck.sh",
-    "keyhints.sh":     f"{D}/scripts/keyhints.sh",
-    "fix_symlinks.sh": f"{D}/scripts/fix_symlinks.sh",
-}
-
-APPS = [
-    "hyprland", "hyprlock", "hypridle", "awww", "kitty", "rofi", "wlogout",
-    "waybar", "wpctl", "playerctl", "brightnessctl", "grimblast",
-    "swaync", "notify-send", "nmcli", "wal", "fcitx5", "wl-paste", "cliphist",
-]
-
-PROCS = {
-    "awww/swww-daemon": "awww-daemon|swww-daemon",
-    "waybar":           "^waybar$",
-    "swaync":           "^swaync$",
-    "hypridle":         "^hypridle$",
-    "fcitx5":           "^fcitx5$",
-    "polkit agent":     "hyprpolkitagent|polkit-kde-authentication|polkit-gnome",
-}
+GREEN = "\033[0;32m"
+YELLOW = "\033[1;33m"
+RED = "\033[0;31m"
+CYAN = "\033[0;36m"
+RESET = "\033[0m"
 
 
-def sh(cmd: str) -> str:
-    try:
-        return subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=8).stdout.strip()
-    except Exception:
-        return ""
+def check_file(label: str, path: Path) -> bool:
+    if path.exists():
+        print(f"  {GREEN}✅{RESET} {label}: {path}")
+        return True
+    print(f"  {RED}❌{RESET} {label} thiếu: {path}")
+    return False
 
 
-def chk_file(p: str) -> bool:
-    return os.path.exists(os.path.expanduser(p))
+def check_bin(name: str, optional: bool = False) -> bool:
+    if shutil.which(name):
+        print(f"  {GREEN}✅{RESET} {name}")
+        return True
+    icon = f"{YELLOW}⚠️ {RESET}" if optional else f"{RED}❌{RESET}"
+    note = " (tùy chọn)" if optional else " (cần cài)"
+    print(f"  {icon} {name}{note}")
+    return optional
 
 
-def count_proc(pattern: str) -> int:
-    try:
-        r = subprocess.run(["pgrep", "-f", pattern], capture_output=True, text=True, timeout=3)
-        if r.returncode != 0:
-            return 0
-        return len([line for line in r.stdout.splitlines() if line.strip()])
-    except Exception:
-        return 0
+def main() -> None:
+    print(f"\n{CYAN}═══ CYBERDOTFILES HEALTH CHECK ═══{RESET}")
 
+    print(f"\n{CYAN}[1] Cấu hình & Tệp cốt lõi{RESET}")
+    files = [
+        ("Hyprland Lua", HOME / ".config/hypr/hyprland.lua"),
+        ("CyberShell Entry", ROOT / "config/quickshell/shell.qml"),
+        ("Wallpaper Shader (.frag)", ROOT / "config/quickshell/shaders/wall_transition.frag"),
+        ("Wallpaper Shader (.qsb)", ROOT / "config/quickshell/shaders/wall_transition.frag.qsb"),
+        ("Kitty Config", HOME / ".config/kitty/kitty.conf"),
+        ("Starship Prompt", HOME / ".config/starship.toml"),
+    ]
+    for label, path in files:
+        check_file(label, path)
 
-def chk_hypland_runtime() -> int:
-    n = 0
-    print("\n  ─── Hyprland 0.57.2 & Monitor Runtime")
-    ver = sh("hyprctl version 2>/dev/null | head -1")
-    if not ver:
-        print("    ℹ️  hyprctl không phản hồi (không chạy trong phiên Wayland/Hyprland trực tiếp)")
-        return 0
+    print(f"\n{CYAN}[2] Gói bắt buộc{RESET}")
+    for b in ["hyprland", "qs", "kitty", "hyprlock", "hypridle", "wpctl", "brightnessctl", "nmcli", "ffmpeg", "python3", "grim", "slurp", "jq"]:
+        check_bin(b, optional=False)
 
-    print(f"    ✅ {ver}")
-    errs = sh("hyprctl configerrors 2>/dev/null")
-    if not errs:
-        print("    ✅ hyprctl configerrors: Sạch (0 lỗi)")
+    print(f"\n{CYAN}[3] Nền ảnh / Video & Tiện ích tùy chọn{RESET}")
+    has_wall = shutil.which("awww") or shutil.which("swww") or shutil.which("hyprpaper")
+    if has_wall:
+        print(f"  {GREEN}✅{RESET} Wallpaper daemon: {Path(has_wall).name}")
     else:
-        print("    ❌ hyprctl configerrors phát hiện lỗi:")
-        print("       " + errs.replace("\n", "\n       "))
-        n += 1
+        print(f"  {RED}❌{RESET} Chưa có awww / swww / hyprpaper")
 
-    # Kiểm tra scale màn hình eDP-1
-    mons_raw = sh("hyprctl monitors -j 2>/dev/null")
-    if mons_raw:
-        try:
-            mons = json.loads(mons_raw)
-            for m in mons:
-                name = m.get("name", "?")
-                w, h = m.get("width", 0), m.get("height", 0)
-                scale = m.get("scale", 0)
-                logic_w = round(w / scale) if scale else 0
-                logic_h = round(h / scale) if scale else 0
-                ok_scale = abs(float(scale) - 1.25) < 0.05 if name == "eDP-1" else True
-                icon = "✅" if ok_scale else "⚠️ "
-                print(f"    {icon} Monitor {name}: {w}x{h} @ scale={scale} (không gian logic ~{logic_w}x{logic_h})")
-                if not ok_scale:
-                    n += 1
-        except Exception:
-            pass
-    return n
+    for b in ["mpvpaper", "playerctl", "fcitx5", "wl-paste", "cliphist", "tlp"]:
+        check_bin(b, optional=True)
 
+    qsb_found = shutil.which("qsb") or (Path("/usr/lib/qt6/bin/qsb").exists() and "/usr/lib/qt6/bin/qsb")
+    if qsb_found:
+        print(f"  {GREEN}✅{RESET} Qt6 Shader Baker (qsb)")
+    else:
+        print(f"  {YELLOW}⚠️ {RESET} qsb chưa cài (cài `qt6-shadertools` nếu muốn tự biên dịch lại shader)")
 
-def run() -> int:
-    print()
-    print("  ╔══════════════════════════════════════════════════╗")
-    print("  ║   CYBERDOTFILES v7 // HEALTH & ARCHITECTURE      ║")
-    print("  ╚══════════════════════════════════════════════════╝")
-    issues = 0
-
-    print("\n  ─── Core Config Files")
-    for name, path in FILES.items():
-        ok = chk_file(path)
-        print(f"    {'✅' if ok else '❌'} {name:<22} {os.path.expanduser(path)}")
-        if not ok:
-            issues += 1
-
-    print("\n  ─── Hyprland Lua Modules (config/hypr/modules/)")
-    mod_dir = os.path.join(D, "config", "hypr", "modules")
-    for mod in LUA_MODULES:
-        p = os.path.join(mod_dir, mod)
-        ok = os.path.isfile(p)
-        print(f"    {'✅' if ok else '❌'} modules/{mod:<18} {'OK' if ok else 'MISSING'}")
-        if not ok:
-            issues += 1
-
-    print("\n  ─── Scripts")
-    for name, path in SCRIPTS.items():
-        ok = os.path.isfile(path) and os.access(path, os.X_OK)
-        print(f"    {'✅' if ok else '❌'} {name:<22} {'executable' if ok else 'missing or not +x'}")
-        if not ok:
-            issues += 1
-
-    print("\n  ─── Installed Packages / Binaries")
-    miss = []
-    for app in APPS:
-        ok = shutil.which(app) is not None
-        print(f"    {'✅' if ok else '⚠️ '} {app}")
-        if not ok:
-            miss.append(app)
-
-    # Check File Manager & Browser candidates
-    fm_ok = any(shutil.which(x) for x in ("nautilus", "dolphin", "thunar", "pcmanfm"))
-    br_ok = any(shutil.which(x) for x in ("google-chrome-stable", "google-chrome", "chromium", "firefox"))
-    print(f"    {'✅' if fm_ok else '⚠️ '} File Manager (nautilus/dolphin/thunar)")
-    print(f"    {'✅' if br_ok else '⚠️ '} Web Browser (google-chrome-stable/chromium/firefox)")
-
-    print("\n  ─── Daemons & Single-Instance Check")
-    for name, pat in PROCS.items():
-        cnt = count_proc(pat)
-        if cnt == 1:
-            print(f"    🟢 {name:<20} running (1 instance)")
-        elif cnt > 1:
-            print(f"    ⚠️  {name:<20} DUPLICATE ({cnt} instances running!)")
-            issues += 1
+    print(f"\n{CYAN}[4] Tiến trình đang chạy{RESET}")
+    for label, pattern in [("CyberShell (Quickshell)", "shell.qml"), ("Wallpaper Daemon", "awww-daemon|swww-daemon")]:
+        res = subprocess.run(["pgrep", "-f", pattern], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if res.returncode == 0:
+            print(f"  {GREEN}✅{RESET} {label} đang chạy")
         else:
-            print(f"    ⚪ {name:<20} not running in current environment")
+            print(f"  {YELLOW}⚠️ {RESET} {label} chưa chạy")
 
-    issues += chk_hypland_runtime()
-
-    print("\n  " + "═" * 50)
-    if issues == 0:
-        print("  ⚡ KIẾN TRÚC CYBERDOTFILES v7 SẠCH LỖI CẤU HÌNH!")
-    else:
-        print(f"  ⚠️  Phát hiện {issues} mục cần lưu ý (xem chi tiết phía trên).")
     print()
-    return issues
 
 
 if __name__ == "__main__":
-    run()
+    main()

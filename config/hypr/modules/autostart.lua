@@ -10,7 +10,7 @@ local ok, opts = pcall(raw_require, "modules.options")
 opts = (ok and type(opts) == "table") and opts or _G.CyberOptions
 
 local startup_cmd = (opts and opts.apps and opts.apps.startup)
-    or ("bash " .. ((os.getenv("HOME") or "/home/tung") .. "/CyberDotfiles/scripts/startup.sh"))
+    or ("bash " .. ((os.getenv("HOME") or "") .. "/CyberDotfiles/scripts/startup.sh"))
 
 hl.on("hyprland.start", function()
     hl.exec_cmd(startup_cmd)

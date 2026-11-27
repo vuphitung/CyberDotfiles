@@ -7,6 +7,7 @@ DIR="$HOME/Pictures/Screenshots"; mkdir -p "$DIR"
 OUT="$DIR/$(date +'%Y-%m-%d_%H-%M-%S').png"
 case "${1:-area}" in
     area)   geo="$(slurp -d)" || exit 0; args=(-g "$geo") ;;
+    region) geo="${2:-}"; [ -n "$geo" ] || exit 0; args=(-g "$geo") ;;
     screen) args=() ;;
     *) echo "Cách dùng: $0 {area|screen}" >&2; exit 2 ;;
 esac

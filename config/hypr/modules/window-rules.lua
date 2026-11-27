@@ -25,16 +25,6 @@ hl.window_rule({
     no_focus = true,
 })
 
--- 3. Bộ chọn hình nền PRISM (kitty --class wall-picker)
-hl.window_rule({
-    name       = "prism-wall-picker",
-    match      = { class = "^(wall-picker)$" },
-    float      = true,
-    size       = { 1100, 700 },
-    center     = true,
-    dim_around = true,
-})
-
 -- 4. Hộp thoại xác thực quyền (Polkit & Pinentry)
 hl.window_rule({
     name         = "polkit-authentication-dialog",

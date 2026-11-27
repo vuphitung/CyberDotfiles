@@ -1,24 +1,18 @@
 #!/usr/bin/env bash
-# ╔══════════════════════════════════════════════════════════════════════╗
-# ║   CYBERDOTFILES v7 — SESSION STARTUP ORCHESTRATOR (scripts/startup.sh)
-# ╚══════════════════════════════════════════════════════════════════════╝
-# Được kích hoạt bởi `hl.on("hyprland.start", ...)` trong `modules/autostart.lua`.
-# Nguyên tắc:
-#   1. Khởi động đúng thứ tự phụ thuộc (D-Bus env -> Polkit -> Wallpaper -> Bar/Notif -> Input/Idle/Power).
-#   2. Chống chạy trùng tuyệt đối (kiểm tra pgrep / flock trước khi khởi chạy).
-#   3. Không dùng sleep tùy tiện; cô lập lỗi từng thành phần.
-#   4. Ghi log chẩn đoán vào ~/.cache/cyberdotfiles/startup.log.
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║   CYBERDOTFILES — SESSION STARTUP ORCHESTRATOR (scripts/startup.sh)     ║
+# ║   Hyprland 0.57+ Lua Native · CyberShell Liquid Frame (Quickshell)      ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
 
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-LOG_DIR="$HOME/.cache/cyberdotfiles"
+LOG_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/cyberdotfiles"
 LOG_FILE="$LOG_DIR/startup.log"
 LOCK_FILE="$LOG_DIR/startup.lock"
 
 mkdir -p "$LOG_DIR" "$HOME/Pictures/Screenshots" "$HOME/Pictures/Wallpapers"
 
-# Ngăn 2 tiến trình startup.sh chạy chồng lên nhau cùng lúc
 exec 9>"$LOCK_FILE"
 if ! flock -n 9; then
     exit 0
@@ -33,90 +27,70 @@ spawn_once() {
     shift
     local bin="$1"
     if ! command -v "$bin" >/dev/null 2>&1; then
-        log_msg "SKIP: '$bin' chưa được cài đặt."
+        log_msg "SKIP: '$bin' not installed."
         return 0
     fi
     if pgrep -x "$proc_match" >/dev/null 2>&1; then
-        log_msg "OK: '$proc_match' đã chạy sẵn (PID: $(pgrep -x "$proc_match" | tr '\n' ' '))."
+        log_msg "OK: '$proc_match' already running."
         return 0
     fi
     log_msg "START: $*"
     setsid "$@" 9>&- >>"$LOG_FILE" 2>&1 < /dev/null &
 }
 
-log_msg "================ BẮT ĐẦU KHỞI ĐỘNG PHIÊN HYPRLAND v7 ================"
+log_msg "================ CYBERDOTFILES SESSION START ================"
 
-# ── PHA 1: ĐỒNG BỘ BIẾN MÔI TRƯỜNG D-BUS & SYSTEMD ─────────────────────────
+# 1. Sync Wayland / IME environment to D-Bus & systemd user session
 if command -v dbus-update-activation-environment >/dev/null 2>&1; then
     dbus-update-activation-environment --systemd \
-        WAYLAND_DISPLAY \
-        XDG_CURRENT_DESKTOP \
-        XDG_SESSION_TYPE \
-        XDG_SESSION_DESKTOP \
-        HYPRLAND_INSTANCE_SIGNATURE \
-        XCURSOR_THEME \
-        XCURSOR_SIZE \
-        HYPRCURSOR_THEME \
-        HYPRCURSOR_SIZE \
-        XMODIFIERS \
-        QT_IM_MODULE \
-        GTK_IM_MODULE \
-        SDL_IM_MODULE >>"$LOG_FILE" 2>&1 || true
-    log_msg "OK: Đã đồng bộ biến môi trường D-Bus / systemd."
+        WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP \
+        HYPRLAND_INSTANCE_SIGNATURE XCURSOR_THEME XCURSOR_SIZE \
+        HYPRCURSOR_THEME HYPRCURSOR_SIZE XMODIFIERS QT_IM_MODULE GTK_IM_MODULE SDL_IM_MODULE \
+        >>"$LOG_FILE" 2>&1 || true
 fi
 
-# ── PHA 2: POLKIT AUTHENTICATION AGENT ─────────────────────────────────────
+# 2. Polkit authentication agent
 if systemctl --user list-unit-files hyprpolkitagent.service >/dev/null 2>&1; then
-    systemctl --user start hyprpolkitagent.service >>"$LOG_FILE" 2>&1 \
-        && log_msg "OK: Đã kích hoạt systemd user service hyprpolkitagent." \
-        || log_msg "WARN: Không thể khởi động hyprpolkitagent.service."
+    systemctl --user start hyprpolkitagent.service >>"$LOG_FILE" 2>&1 || true
 elif [ -x /usr/lib/hyprpolkitagent/hyprpolkitagent ]; then
     spawn_once "hyprpolkitagent" /usr/lib/hyprpolkitagent/hyprpolkitagent
 elif command -v hyprpolkitagent >/dev/null 2>&1; then
     spawn_once "hyprpolkitagent" hyprpolkitagent
 fi
 
-# ── PHA 3: TRUNG TÂM THÔNG BÁO (SWAYNC) & THANH TRẠNG THÁI (WAYBAR) ────────
-# Khởi động SwayNC trước Waybar để module `custom/notification` (`swaync-client -swb`) kết nối ngay
-spawn_once "swaync" swaync
-spawn_once "waybar" waybar
-
-# ── PHA 4: HÌNH NỀN (AWWW-DAEMON & WALLPAPER.SH) ───────────────────────────
-if [ -x "$SCRIPT_DIR/wallpaper.sh" ]; then
-    log_msg "START: $SCRIPT_DIR/wallpaper.sh"
-    bash "$SCRIPT_DIR/wallpaper.sh" 9>&- >>"$LOG_FILE" 2>&1 &
+# 3. Wallpaper daemon (awww / swww) + restore last wallpaper
+if command -v awww-daemon >/dev/null 2>&1; then
+    spawn_once "awww-daemon" awww-daemon
+elif command -v swww-daemon >/dev/null 2>&1; then
+    spawn_once "swww-daemon" swww-daemon
+fi
+if [ -x "$SCRIPT_DIR/cybershell-wallpaper.sh" ]; then
+    bash "$SCRIPT_DIR/cybershell-wallpaper.sh" restore 9>&- >>"$LOG_FILE" 2>&1 &
 fi
 
-# ── PHA 5: BỘ GÕ TIẾNG VIỆT (FCITX5), IDLE DAEMON & CLIPBOARD ──────────────
-if command -v fcitx5 >/dev/null 2>&1; then
-    if ! pgrep -x "fcitx5" >/dev/null 2>&1; then
-        log_msg "START: fcitx5 -d"
-        fcitx5 -d 9>&- >>"$LOG_FILE" 2>&1 &
-    else
-        log_msg "OK: fcitx5 đã chạy sẵn."
-    fi
+# 4. Launch CyberShell Liquid Frame (Quickshell — replaces Waybar, Rofi, SwayNC, Wlogout)
+if [ -x "$SCRIPT_DIR/cybershell-launch.sh" ]; then
+    log_msg "START: CyberShell Liquid Frame"
+    bash "$SCRIPT_DIR/cybershell-launch.sh" 9>&- >>"$LOG_FILE" 2>&1 &
+fi
+
+# 5. Input Method (Fcitx5), Idle Daemon (Hypridle) & Clipboard Watcher
+if command -v fcitx5 >/dev/null 2>&1 && ! pgrep -x "fcitx5" >/dev/null 2>&1; then
+    fcitx5 -d 9>&- >>"$LOG_FILE" 2>&1 &
 fi
 
 spawn_once "hypridle" hypridle
 
 if command -v wl-paste >/dev/null 2>&1 && command -v cliphist >/dev/null 2>&1; then
     if ! pgrep -f "wl-paste.*cliphist store" >/dev/null 2>&1; then
-        log_msg "START: wl-paste --type text/image --watch cliphist store"
         setsid wl-paste --type text --watch cliphist store 9>&- >>"$LOG_FILE" 2>&1 < /dev/null &
         setsid wl-paste --type image --watch cliphist store 9>&- >>"$LOG_FILE" 2>&1 < /dev/null &
-    else
-        log_msg "OK: wl-paste cliphist watcher đã chạy sẵn."
     fi
 fi
 
-# ── PHA 6: QUẢN LÝ NĂNG LƯỢNG TỰ ĐỘNG (POWER-AUTO.SH) ──────────────────────
-if [ -x "$SCRIPT_DIR/power-auto.sh" ]; then
-    if ! pgrep -f "power-auto.sh" >/dev/null 2>&1; then
-        log_msg "START: $SCRIPT_DIR/power-auto.sh"
-        setsid bash "$SCRIPT_DIR/power-auto.sh" 9>&- >>"$LOG_FILE" 2>&1 < /dev/null &
-    else
-        log_msg "OK: power-auto.sh đã chạy sẵn."
-    fi
+# 6. Automatic battery/power profile watcher
+if [ -x "$SCRIPT_DIR/power-auto.sh" ] && ! pgrep -f "power-auto.sh" >/dev/null 2>&1; then
+    setsid bash "$SCRIPT_DIR/power-auto.sh" 9>&- >>"$LOG_FILE" 2>&1 < /dev/null &
 fi
 
-log_msg "================ HOÀN TẤT KHỞI ĐỘNG PHIÊN HYPRLAND v7 ================"
+log_msg "================ CYBERDOTFILES SESSION READY ================"

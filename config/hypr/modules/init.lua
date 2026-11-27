@@ -85,7 +85,10 @@ for _, mod_name in ipairs(execution_modules) do
     safe_load(mod_name)
 end
 
--- 3. Nạp file override cá nhân (config/hypr/user.lua) nếu tồn tại
+-- 3. Nạp cấu hình tối ưu & phím tắt CyberShell (chạy TRƯỚC user.lua)
+pcall(dofile, (os.getenv("HOME") or "") .. "/.config/hypr/cybershell-perf.lua")
+
+-- 4. Nạp file override cá nhân (config/hypr/user.lua) CUỐI CÙNG để luôn có quyền cao nhất
 pcall(require, "user")
 
 -- 4. Nếu có lỗi ở bất kỳ module nào, thông báo rõ ràng qua notify-send

@@ -15,3 +15,6 @@
 -- Ví dụ: Đổi theme con trỏ sang Bibata-Modern-Ice (nếu đã cài đặt trong /usr/share/icons hoặc ~/.icons):
 -- hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 -- hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
+
+-- Bỏ comment dòng dưới nếu bạn dùng laptop màn 14" 2K (2560x1440 @ 1.25x):
+-- hl.monitor({ output = "eDP-1", mode = "2560x1440@60", position = "0x0", scale = 1.25 })

@@ -5,7 +5,7 @@
 -- Để thay đổi scale màn hình, độ mờ kính, con trỏ hoặc ứng dụng mặc định,
 -- chỉ cần chỉnh sửa tại đây (hoặc ghi đè trong config/hypr/user.lua).
 
-local home = os.getenv("HOME") or "/home/tung"
+local home = os.getenv("HOME") or ""
 local dotfiles = home .. "/CyberDotfiles"
 local scripts  = dotfiles .. "/scripts"
 
@@ -39,11 +39,13 @@ local M = {
     --   1.6       -> 1600x900
     --   2.0       -> 1280x720
     monitor = {
+        -- Auto-detect any monitor out of the box (override in config/hypr/user.lua if needed)
+        -- Example for 14" 1440p (Dell E7470): output = "eDP-1", mode = "2560x1440@60", scale = 1.25
         primary = {
-            output   = "eDP-1",
-            mode     = "2560x1440@60",
-            position = "0x0",
-            scale    = 1.25,
+            output   = "",
+            mode     = "preferred",
+            position = "auto",
+            scale    = 1.0,
         },
         fallback = {
             output   = "",
@@ -58,17 +60,17 @@ local M = {
     -- nếu nautilus/dolphin hoặc google-chrome-stable chưa được cài đặt.
     apps = {
         terminal     = "kitty",
-        launcher     = "rofi -show drun",
+        launcher     = "qs -p " .. dotfiles .. "/config/quickshell/shell.qml ipc call cybershell toggleLauncher",
         file_manager = scripts .. "/app-launch.sh file-manager",
         browser      = scripts .. "/app-launch.sh browser",
         lock         = "loginctl lock-session",
-        logout       = "wlogout",
-        notif_toggle = "swaync-client -t -sw",
-        notif_panel  = "swaync-client -t -sw",
-        clipboard    = "bash -c 'cliphist list | rofi -dmenu -i -p \"Clipboard\" | cliphist decode | wl-copy'",
-        wall_picker  = "kitty --class wall-picker " .. scripts .. "/wall-picker.sh",
-        keyhints     = scripts .. "/keyhints.sh",
-        perf_mode    = scripts .. "/power-auto.sh toggle",
+        logout       = "qs -p " .. dotfiles .. "/config/quickshell/shell.qml ipc call cybershell togglePowerMenu",
+        notif_toggle = "qs -p " .. dotfiles .. "/config/quickshell/shell.qml ipc call cybershell toggleNotifications",
+        notif_panel  = "qs -p " .. dotfiles .. "/config/quickshell/shell.qml ipc call cybershell toggleNotifications",
+        clipboard    = "qs -p " .. home .. "/.config/quickshell/shell.qml ipc call cybershell toggleClipboard",
+        wall_picker  = "qs -p " .. dotfiles .. "/config/quickshell/shell.qml ipc call cybershell toggleWallpaper",
+        keyhints     = "qs -p " .. home .. "/.config/quickshell/shell.qml ipc call cybershell toggleKeyhints",
+        perf_mode    = scripts .. "/cybershell-power.sh cycle",
         screenshot   = scripts .. "/screenshot.sh",
         startup      = "bash " .. scripts .. "/startup.sh",
     },
@@ -76,7 +78,7 @@ local M = {
     -- ── CON TRỎ (CURSOR) & BỘ GÕ (IME) ─────────────────────────────────
     -- Các theme con trỏ đã xác nhận trên máy: Breeze, Bibata-Modern-Ice, Bibata-Modern-Amber
     cursor = {
-        theme            = "Breeze",
+        theme            = "Bibata-Modern-Ice",
         size             = 24,
         inactive_timeout = 3,
     },

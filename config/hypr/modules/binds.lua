@@ -20,25 +20,26 @@ opts = (ok and type(opts) == "table") and opts or _G.CyberOptions
 
 local mod     = (opts and opts.main_mod) or "SUPER"
 local apps    = (opts and opts.apps) or {}
+local home = os.getenv("HOME") or ""
 local paths   = (opts and opts.paths) or {}
-local scripts = paths.scripts or ((os.getenv("HOME") or "/home/tung") .. "/CyberDotfiles/scripts")
-local shots   = paths.screenshots or ((os.getenv("HOME") or "/home/tung") .. "/Pictures/Screenshots")
+local scripts = paths.scripts or ((os.getenv("HOME") or "") .. "/CyberDotfiles/scripts")
+local shots   = paths.screenshots or ((os.getenv("HOME") or "") .. "/Pictures/Screenshots")
 
 local terminal     = apps.terminal     or "kitty"
-local launcher     = apps.launcher     or "rofi -show drun"
+local launcher     = apps.launcher     or "qs -p " .. (paths.dotfiles or (home .. "/CyberDotfiles")) .. "/config/quickshell/shell.qml ipc call cybershell toggleLauncher"
 local file_manager = apps.file_manager or (scripts .. "/app-launch.sh file-manager")
 local browser      = apps.browser      or (scripts .. "/app-launch.sh browser")
 local lock_cmd     = apps.lock         or "loginctl lock-session"
-local logout_cmd   = apps.logout       or "wlogout"
-local notif_toggle = apps.notif_toggle or "swaync-client -t -sw"
-local notif_panel  = apps.notif_panel  or "swaync-client -t -sw"
-local clipboard    = apps.clipboard    or "bash -c 'cliphist list | rofi -dmenu -i -p \"Clipboard\" | cliphist decode | wl-copy'"
-local wall_picker  = apps.wall_picker  or ("kitty --class wall-picker " .. scripts .. "/wall-picker.sh")
-local keyhints     = apps.keyhints     or (scripts .. "/keyhints.sh")
+local logout_cmd   = apps.logout       or "qs -p " .. (paths.dotfiles or (home .. "/CyberDotfiles")) .. "/config/quickshell/shell.qml ipc call cybershell togglePowerMenu"
+local notif_toggle = apps.notif_toggle or "qs -p " .. (paths.dotfiles or (home .. "/CyberDotfiles")) .. "/config/quickshell/shell.qml ipc call cybershell toggleNotifications"
+local notif_panel  = apps.notif_panel  or "qs -p " .. (paths.dotfiles or (home .. "/CyberDotfiles")) .. "/config/quickshell/shell.qml ipc call cybershell toggleNotifications"
+local clipboard    = apps.clipboard    or "qs -p " .. home .. "/.config/quickshell/shell.qml ipc call cybershell toggleClipboard"
+local wall_picker  = apps.wall_picker  or "qs -p " .. (paths.dotfiles or (home .. "/CyberDotfiles")) .. "/config/quickshell/shell.qml ipc call cybershell toggleWallpaper"
+local keyhints     = apps.keyhints     or "qs -p " .. home .. "/.config/quickshell/shell.qml ipc call cybershell toggleKeyhints"
 local perf_mode    = apps.perf_mode    or (scripts .. "/power-auto.sh toggle")
 
 -- ── 1. ỨNG DỤNG CHÍNH (CORE APPLICATIONS) ──────────────────────────────────
-hl.bind(mod .. " + SPACE", hl.dsp.exec_cmd(launcher),     { description = "Tìm kiếm App (Rofi)" })
+hl.bind(mod .. " + SPACE", hl.dsp.exec_cmd(launcher),     { description = "Mở App Launcher (CyberShell)" })
 hl.bind(mod .. " + Q",     hl.dsp.exec_cmd(terminal),     { description = "Mở Terminal (Kitty)" })
 hl.bind(mod .. " + E",     hl.dsp.exec_cmd(file_manager), { description = "Quản lý File" })
 hl.bind(mod .. " + G",     hl.dsp.exec_cmd(browser),      { description = "Trình duyệt Web" })
@@ -50,8 +51,8 @@ hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }),              
 hl.bind(mod .. " + J", hl.dsp.layout("togglesplit"),                                  { description = "Đổi hướng chia (Split)" })
 
 -- ── 3. HỆ THỐNG, THÔNG BÁO, GIAO DIỆN & TIỆN ÍCH ───────────────────────────
-hl.bind(mod .. " + L",         hl.dsp.exec_cmd(logout_cmd),   { description = "Menu nguồn (Wlogout)" })
-hl.bind(mod .. " + P",         hl.dsp.exec_cmd(lock_cmd),     { description = "Khóa màn hình (Hyprlock)" })
+hl.bind(mod .. " + L",         hl.dsp.exec_cmd(logout_cmd),   { description = "Menu nguồn Eclipse" })
+hl.bind(mod .. " + P",         hl.dsp.exec_cmd(lock_cmd),     { description = "Khóa màn hình (CyberShell)" })
 hl.bind(mod .. " + I",         hl.dsp.exec_cmd(notif_toggle), { description = "Trung tâm thông báo" })
 hl.bind(mod .. " + B",         hl.dsp.exec_cmd(notif_panel),  { description = "Bảng điều khiển nhanh" })
 hl.bind(mod .. " + F1",        hl.dsp.exec_cmd(keyhints),     { description = "Xem bảng phím tắt" })
