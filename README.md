@@ -14,7 +14,11 @@
 </div>
 
 
-Uploading CyberShell-Demo-1080p60-GitHub.mp4…
+
+
+https://github.com/user-attachments/assets/f6489140-8045-43f0-9549-2d819c49b436
+
+
 
 
 
@@ -141,11 +145,36 @@ CyberDotfiles/
 - Chưa có thanh OSD khi chỉnh âm lượng / độ sáng, và chưa có nút chống tắt màn hình. Sẽ bổ sung sau.
 - Mình chỉ thử trên Arch với Hyprland 0.57+.
 
-## Cảm hứng
-
-Code QML, Lua, GLSL và Bash trong repo là mình tự viết, nhưng ý tưởng thì có học hỏi từ:
-
-- [diegoMalagrida/pocket-dots](https://github.com/diegoMalagrida/pocket-dots): ngăn kéo mở ra từ mép thanh, chuyển động lò xo.
-- [caelestia-dots](https://github.com/caelestia-dots/shell) và cộng đồng Quickshell: ngôn ngữ khung viền.
-- [GL Transitions](https://github.com/gl-transitions/gl-transitions): ý tưởng cho các hiệu ứng chuyển cảnh.
-- Hyprland và r/unixporn.
+## Cảm hứng và lời cảm ơn
+ 
+Dự án này đứng trên vai của rất nhiều người. Mình học hỏi, mượn ý tưởng và dùng lại công cụ của cộng đồng, nên ghi lại hết ở đây. Mỗi dự án bên dưới thuộc về tác giả của nó.
+ 
+### Cảm hứng cho giao diện
+ 
+- [**caelestia-dots/shell**](https://github.com/caelestia-dots/shell): nguồn cảm hứng lớn nhất cho giao diện. Ngôn ngữ khung viền ôm màn hình, ngăn kéo mọc ra từ mép, và cách đặt icon Material Symbols thành một component dùng chung đều bắt đầu từ đây.
+- [**diegoMalagrida/pocket-dots**](https://github.com/diegoMalagrida/pocket-dots): ý tưởng một biến `reveal` điều khiển cả ngăn kéo bằng lò xo, hiệu ứng giãn nhẹ ở mép thanh, và cách xếp mặt flyout so le theo nhịp (lấy từ `NotchLayer`).
+- [**GL Transitions**](https://github.com/gl-transitions/gl-transitions): ý tưởng toán học cho các hiệu ứng chuyển cảnh hình nền (LuminanceMelt, FilmBurn, Dreamy, Morph).
+- [**pywal**](https://github.com/dylanaraps/pywal): cách lấy 16 màu ANSI của terminal từ hình nền.
+- Cộng đồng **r/unixporn** và Hyprland: vô số ý tưởng, ảnh mẫu và câu trả lời trên diễn đàn.
+### Nền tảng
+ 
+- [**Hyprland**](https://hypr.land): compositor, cấu hình bằng Lua. Kèm `hypridle` và `hyprlock`.
+- [**Quickshell**](https://quickshell.outfoxxed.me) của outfoxxed: toàn bộ CyberShell chạy trên nó, dùng các module Wayland, Hyprland, Io, SystemTray, Notifications, Mpris, Pam và Widgets.
+- **Qt 6 / QML** và `qt6-shadertools` (`qsb`) để biên dịch shader GLSL.
+### Công cụ đang dùng
+ 
+| Việc | Công cụ |
+| :--- | :--- |
+| Hình nền ảnh và video | `awww` (trước đây là `swww`), [`mpvpaper`](https://github.com/GhostNaN/mpvpaper), `mpv`, `ffmpeg`, ImageMagick |
+| Chụp màn hình, clipboard, màu | `grim`, `wl-clipboard`, [`cliphist`](https://github.com/sentriz/cliphist), [`hyprpicker`](https://github.com/hyprwm/hyprpicker) |
+| Mạng, âm thanh, độ sáng | NetworkManager (`nmcli`), `bluez` (`bluetoothctl`), PipeWire / WirePlumber (`wpctl`), `playerctl`, [`brightnessctl`](https://github.com/Hummer12007/brightnessctl) |
+| Thông báo, xử lý dữ liệu | `libnotify` (`notify-send`), `jq` |
+| Pin laptop | TLP |
+| Terminal và prompt | [Kitty](https://sw.kovidgoyal.net/kitty), Zsh, [Starship](https://starship.rs) |
+ 
+### Font, icon, con trỏ
+ 
+- [**Material Symbols Rounded**](https://github.com/google/material-design-icons) của Google: toàn bộ icon trong shell.
+- **Inter** và **JetBrains Mono Nerd Font**: font giao diện và terminal.
+- [**Orbitron**](https://github.com/theleagueof/orbitron): font chữ trên banner (giấy phép SIL OFL).
+- [**Bibata**](https://github.com/ful1e5/Bibata_Cursor): bộ con trỏ chuột.
